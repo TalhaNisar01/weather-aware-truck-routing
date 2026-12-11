@@ -134,4 +134,10 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', SECRET_KEY)
 CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
 
 # Minimal CORS for the Vite dev server (no auth/cookies are used).
-CORS_ALLOWED_ORIGINS = {'http://localhost:5173', 'http://127.0.0.1:5173'}
+# In production set CORS_ALLOWED_ORIGINS to the deployed frontend origin(s),
+# comma-separated, e.g. https://weather-aware-truck-routing.onrender.com
+CORS_ALLOWED_ORIGINS = {'http://localhost:5173', 'http://127.0.0.1:5173'} | {
+    origin.strip()
+    for origin in os.environ.get('CORS_ALLOWED_ORIGINS', '').split(',')
+    if origin.strip()
+}

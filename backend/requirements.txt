@@ -6,3 +6,4 @@ idna==3.22
 requests==2.34.2
 sqlparse==0.6.1
 urllib3==2.8.0
+gunicorn==23.0.0
